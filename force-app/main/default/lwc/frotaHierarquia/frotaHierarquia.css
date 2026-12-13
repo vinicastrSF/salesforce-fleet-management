@@ -1,0 +1,8 @@
+/* A rolagem infinita do lightning-datatable só funciona com uma altura fixa no contentor. */
+.tabela {
+    height: 30rem;
+}
+
+.resumo {
+    padding-bottom: 0.5rem;
+}

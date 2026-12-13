@@ -1,0 +1,66 @@
+<template>
+    <lightning-card title="Viaturas e Ordens de Serviço" icon-name="standard:work_order">
+        <lightning-button-icon
+            slot="actions"
+            icon-name="utility:refresh"
+            alternative-text="Atualizar"
+            title="Atualizar"
+            onclick={handleAtualizar}
+        ></lightning-button-icon>
+
+        <div class="slds-p-horizontal_medium slds-p-bottom_small">
+            <div class="slds-grid slds-wrap slds-gutters_x-small">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-combobox
+                        name="filtroStatusViatura"
+                        data-id="filtroStatusViatura"
+                        label="Status da viatura"
+                        value={filtroStatusViatura}
+                        options={opcoesStatusViatura}
+                        onchange={handleFiltroViatura}
+                    ></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-combobox
+                        name="filtroStatusOs"
+                        data-id="filtroStatusOs"
+                        label="Status da ordem de serviço"
+                        value={filtroStatusOs}
+                        options={opcoesStatusOs}
+                        onchange={handleFiltroOs}
+                    ></lightning-combobox>
+                </div>
+            </div>
+            <p class="resumo slds-p-top_x-small slds-text-body_small slds-text-color_weak" aria-live="polite">{resumo}</p>
+        </div>
+
+        <template lwc:if={erro}>
+            <div class="erro slds-m-horizontal_medium slds-m-bottom_small slds-notify slds-notify_alert slds-alert_error" role="alert">
+                <h2>{erro}</h2>
+            </div>
+        </template>
+
+        <div class="tabela">
+            <lightning-datatable
+                key-field="id"
+                data={linhas}
+                columns={colunas}
+                hide-checkbox-column
+                show-row-number-column
+                sorted-by={ordenadoPor}
+                sorted-direction={direcao}
+                enable-infinite-loading={temMais}
+                is-loading={carregando}
+                load-more-offset="20"
+                onsort={handleOrdenacao}
+                onloadmore={handleCarregarMais}
+            ></lightning-datatable>
+        </div>
+
+        <template lwc:if={semRegistos}>
+            <p class="vazio slds-p-around_medium slds-text-align_center slds-text-color_weak">
+                Nenhum registo encontrado para esta frota com o filtro selecionado.
+            </p>
+        </template>
+    </lightning-card>
+</template>

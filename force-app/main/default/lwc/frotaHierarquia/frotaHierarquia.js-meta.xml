@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Frota - Viaturas e Ordens de Serviço</masterLabel>
+    <description>Lista hierárquica (viatura seguida das suas ordens de serviço) com filtro por status, ordenação por nome/data e rolagem infinita.</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <property
+                name="tamanhoPagina"
+                type="Integer"
+                label="Registos por carregamento"
+                description="Quantas linhas são pedidas ao servidor de cada vez (1 a 100)."
+                default="50"
+                min="1"
+                max="100"
+            />
+            <objects>
+                <object>Frota__c</object>
+            </objects>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

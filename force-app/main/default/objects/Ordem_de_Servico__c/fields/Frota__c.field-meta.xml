@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Frota__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <label>Frota</label>
+    <referenceTo>Frota__c</referenceTo>
+    <relationshipLabel>Ordens de Serviço (Frota)</relationshipLabel>
+    <relationshipName>Ordens_de_Servico</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

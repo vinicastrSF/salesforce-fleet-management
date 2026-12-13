@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <!-- ===== Modelo de dados (criado manualmente no Setup) ===== -->
+    <types>
+        <members>Frota__c</members>
+        <members>Viatura__c</members>
+        <members>Ordem_de_Servico__c</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>Frota__c-Frota Layout</members>
+        <members>Viatura__c-Viatura Layout</members>
+        <members>Ordem_de_Servico__c-Ordem de Serviço Layout</members>
+        <name>Layout</name>
+    </types>
+    <types>
+        <members>Frota__c.CompLayoutFrota</members>
+        <name>CompactLayout</name>
+    </types>
+    <types>
+        <members>Frota__c</members>
+        <members>Viatura__c</members>
+        <members>Ordem_de_Servico__c</members>
+        <name>CustomTab</name>
+    </types>
+
+    <!-- ===== App e acesso (criados manualmente no Setup) ===== -->
+    <types>
+        <members>Gestao_Frotas</members>
+        <name>CustomApplication</name>
+    </types>
+    <types>
+        <members>Gestao_de_Frotas</members>
+        <name>PermissionSet</name>
+    </types>
+
+    <!-- ===== Lightning Pages ===== -->
+    <types>
+        <members>Gest_o_de_Frotas_UtilityBar</members>
+        <members>Frota_Record_Page</members>
+        <members>Viatura_Record_Page</members>
+        <members>Ordem_de_Servico_Record_Page</members>
+        <name>FlexiPage</name>
+    </types>
+
+    <!-- ===== Código (desenvolvido via CLI) ===== -->
+    <types>
+        <members>OrdemDeServicoTrigger</members>
+        <members>ViaturaTrigger</members>
+        <name>ApexTrigger</name>
+    </types>
+    <types>
+        <members>OrdemDeServicoTriggerHandler</members>
+        <members>OrdemDeServicoTriggerHandlerTest</members>
+        <members>ViaturaTriggerHandler</members>
+        <members>ViaturaTriggerHandlerTest</members>
+        <members>OrdemDeServicoFrotaSyncBatch</members>
+        <members>FrotaHierarquiaController</members>
+        <members>FrotaHierarquiaControllerTest</members>
+        <members>FrotaTestDataFactory</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>frotaHierarquia</members>
+        <name>LightningComponentBundle</name>
+    </types>
+
+    <version>68.0</version>
+</Package>
